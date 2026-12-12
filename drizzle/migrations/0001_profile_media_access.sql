@@ -1,0 +1,3 @@
+CREATE POLICY profile_media_insert ON storage.objects FOR INSERT TO authenticated WITH CHECK(bucket_id='profile-media' AND (storage.foldername(name))[1]=(select auth.uid())::text);
+CREATE POLICY profile_media_select ON storage.objects FOR SELECT TO authenticated USING(bucket_id='profile-media' AND ((storage.foldername(name))[1]=(select auth.uid())::text OR (select public.has_role((select auth.uid()),'admin'))));
+CREATE POLICY profile_media_delete ON storage.objects FOR DELETE TO authenticated USING(bucket_id='profile-media' AND (storage.foldername(name))[1]=(select auth.uid())::text);

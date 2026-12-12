@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application rules
+- Keep public content as reusable site sections with bilingual database-editable settings, so a later design import can restyle without replacing page logic.
+- Authorize owner changes with the authenticated role RPC and database policies; grant the owner role only after the designated email is verified, preventing signup privilege escalation.
+- Encrypt provider credentials with the server-only application key and return only configured flags, never credential fragments.
+- Call Gemini and Figma through server functions; use a database-backed per-network chat limit so limits survive server restarts.
+- Store uploads privately and expose expiring links only for media referenced by published settings; profiles have their own owner-scoped media bucket.
