@@ -15,6 +15,13 @@
       "when": 1797082383942,
       "tag": "0001_profile_media_access",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797121072736,
+      "tag": "0002_private_website_code_and_media",
+      "breakpoints": true
     }
   ]
 }

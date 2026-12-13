@@ -1,8 +1,5 @@
-# La Genre
-- [ ] Public Home, Learn, Sew & Repair, Recycle, About pages and English/Turkish support
-- [ ] Sewing imagery, gallery and world map (percentage measure awaiting user)
-- [ ] Email accounts, profiles and verified owner-only access
-- [ ] Persistent appearance, icons, content, image and knowledge editors
-- [ ] Secure Gemini Pookie and test chat
-- [ ] Figma connection and design import
-- [ ] Verify public and signed-in flows
+# Current request
+- [ ] Discover current Google generation models and repair Pookie errors.
+- [ ] Add owner access to complete rendered HTML and CSS, editable overrides, and full new pages.
+- [ ] Fix unrestricted site-media downloads while preserving published images.
+- [ ] Test owner editing and public pages, then save changes.

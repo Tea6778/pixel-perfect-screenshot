@@ -1,0 +1,11 @@
+CREATE TABLE public.website_code (id text PRIMARY KEY DEFAULT 'main', code jsonb NOT NULL DEFAULT '{"globalCss":"","pages":{},"overrides":{}}'::jsonb);
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.website_code TO authenticated;
+GRANT ALL ON public.website_code TO service_role;
+ALTER TABLE public.website_code ENABLE ROW LEVEL SECURITY;
+CREATE POLICY owner_code_read ON public.website_code FOR SELECT TO authenticated USING ((select public.has_role((select auth.uid()), 'admin')));
+CREATE POLICY owner_code_insert ON public.website_code FOR INSERT TO authenticated WITH CHECK ((select public.has_role((select auth.uid()), 'admin')));
+CREATE POLICY owner_code_update ON public.website_code FOR UPDATE TO authenticated USING ((select public.has_role((select auth.uid()), 'admin'))) WITH CHECK ((select public.has_role((select auth.uid()), 'admin')));
+CREATE POLICY owner_code_delete ON public.website_code FOR DELETE TO authenticated USING ((select public.has_role((select auth.uid()), 'admin')));
+INSERT INTO public.website_code (id) VALUES ('main');
+DROP POLICY IF EXISTS site_media_read ON storage.objects;
+CREATE POLICY site_media_read ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'site-media' AND (select public.has_role((select auth.uid()), 'admin')));

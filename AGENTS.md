@@ -35,3 +35,7 @@ use the editor.
 - Encrypt provider credentials with the server-only application key and return only configured flags, never credential fragments.
 - Call Gemini and Figma through server functions; use a database-backed per-network chat limit so limits survive server restarts.
 - Store uploads privately and expose expiring links only for media referenced by published settings; profiles have their own owner-scoped media bucket.
+
+- Discover Google model choices from the encrypted owner key through the Models API; never hardcode a model whitelist because provider availability changes.
+- Store custom pages and public-page overrides in site settings; validate saves with the owner role and render sanitized HTML/CSS in script-free sandboxed frames so page code cannot access accounts.
+- Deliver complete raw UI sources only through owner-authenticated server functions; source exports are read-only while rendered page HTML and CSS are editable.

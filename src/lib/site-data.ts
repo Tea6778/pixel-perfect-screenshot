@@ -1,3 +1,4 @@
+import type {WebsiteCode} from './page-code';
 import hero from '@/assets/hero.asset.json';
 import a from '@/assets/sewing-0.asset.json';
 import b from '@/assets/sewing-1.asset.json';
@@ -7,7 +8,7 @@ import e from '@/assets/sewing-4.asset.json';
 import f from '@/assets/sewing-5.asset.json';
 export type Language = 'en' | 'tr';
 export type GalleryImage = {url:string;caption:string;captionTr:string;storagePath?:string};
-export type SiteSettings = {primary:string;background:string;headingFont:string;bodyFont:string;logo:string;favicon:string;hero:string;heroPath?:string;gallery:GalleryImage[];texts:Record<string,{en:string;tr:string}>;icons:Record<string,string>;contact:string;instagram:string;mapTitle:string;mapSource:string;mapValues:Record<string,number>};
+export type SiteSettings = {websiteCode?:WebsiteCode;primary:string;background:string;headingFont:string;bodyFont:string;logo:string;favicon:string;hero:string;heroPath?:string;gallery:GalleryImage[];texts:Record<string,{en:string;tr:string}>;icons:Record<string,string>;contact:string;instagram:string;mapTitle:string;mapSource:string;mapValues:Record<string,number>};
 export const headingFonts = ['Cormorant Garamond','Lora','Georgia'];
 export const bodyFonts = ['DM Sans','Lato','Arial'];
 export const defaultSettings:SiteSettings = {

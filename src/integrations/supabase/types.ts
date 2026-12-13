@@ -146,6 +146,22 @@ export type Database = {
         }
         Relationships: []
       }
+      website_code: {
+        Row: {
+          code: NonNullable<Json>
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          code?: NonNullable<Json>
+          id?: string
+        }
+        Update: {
+          code?: NonNullable<Json>
+          id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
